@@ -1,0 +1,8 @@
+# next.config.ts uses `output: "export"`, which builds a static site into /out.
+# Publishing /out lets Netlify detect the contact form (public/__forms.html).
+[build]
+  command = "npm run build"
+  publish = "out"
+
+[build.environment]
+  NODE_VERSION = "20"

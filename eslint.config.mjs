@@ -12,6 +12,11 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Vendored React Bits sources (https://reactbits.dev): kept as published.
+    "components/BlurText.tsx",
+    "components/Magnet.tsx",
+    "components/SpotlightCard.tsx",
+    "components/ScrollVelocity.tsx",
   ]),
 ]);
 
