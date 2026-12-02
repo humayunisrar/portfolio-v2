@@ -20,9 +20,9 @@ export function Work() {
             <Reveal
               key={p.title}
               delay={(i % 2) * 0.08}
-              className={i === 0 ? "md:col-span-12" : "md:col-span-6"}
+              className={i < 2 ? "md:col-span-12" : "md:col-span-6"}
             >
-              <ProjectCard p={p} size={i === 0 ? "wide" : "medium"} priority={i === 0} />
+              <ProjectCard p={p} size={i < 2 ? "wide" : "medium"} priority={i === 0} />
             </Reveal>
           ))}
         </div>

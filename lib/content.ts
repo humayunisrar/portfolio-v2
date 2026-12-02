@@ -114,6 +114,14 @@ export type Project = {
 // All projects, in display order (first one is shown large)
 export const projects: Project[] = [
   {
+    title: "OSPE AI Grader",
+    kind: "Production AI system · client project (private)",
+    description:
+      "AI-assisted grader for OSPE medical exams, running inside a live TAO e-assessment platform. A Node.js service retrieves textbook context with RAG (ChromaDB, local embeddings), has a locally hosted LLM score each answer against the answer key, validates the output with Zod, and writes scores and written reasoning back to TAO through a PHP callback. Graded 600+ attempts within a 42-hour deadline.",
+    image: "/work/ospe-grader.webp",
+    stack: ["Node.js", "PHP", "MySQL", "LLM", "RAG", "ChromaDB", "Zod"],
+  },
+  {
     title: "DentAId",
     kind: "AI dental X-ray analysis · Final-year project",
     description:
