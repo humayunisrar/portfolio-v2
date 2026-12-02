@@ -70,18 +70,18 @@ export type Role = {
 export const experience: Role[] = [
   {
     title: "Junior Software Developer",
-    company: "Nasfia Pvt Ltd",
+    company: "Software company",
     period: "Mar 2026 – Present",
     current: true,
     summary:
-      "Production e-assessment platform (TAO) used by a client running exams with 1,500+ concurrent students.",
+      "Production e-assessment platform (TAO) running exams with 1,500+ concurrent students.",
     points: [
       "Built an AI-assisted OSPE (Objective Structured Practical Examination) grader: a Node.js service uses a locally hosted LLM to check answers against the answer key and return a score with written reasoning.",
       "Implemented a Retrieval-Augmented Generation (RAG) pipeline: textbook PDFs are chunked, embedded locally and stored in ChromaDB to ground each grading call, with an answer-key-only fallback when no passage qualifies.",
       "Added output safeguards: Zod-validated JSON, scores clamped to each item's maximum marks, and a fallback state so model failures never publish grades to TAO.",
       "Designed an asynchronous MySQL-backed grading queue (retries, stuck-job recovery) and a PHP callback that writes scores and feedback into TAO. Graded 600+ attempts within a 42-hour deadline.",
       "Customised TAO modules (taoDelivery, taoQtiTest) in PHP for QTI delivery and scoring, and built attempt-reopening and deadline-extension features.",
-      "Provided live support during exams with 1,500+ concurrent students, working directly with the client team to resolve issues.",
+      "Provided live support during exams with 1,500+ concurrent students, working directly with the exam team to resolve issues.",
     ],
     tags: ["Node.js", "PHP", "MySQL", "LLM", "RAG", "ChromaDB", "Zod"],
   },
@@ -115,7 +115,7 @@ export type Project = {
 export const projects: Project[] = [
   {
     title: "OSPE AI Grader",
-    kind: "Production AI system · client project (private)",
+    kind: "Production AI system · private project",
     description:
       "AI-assisted grader for OSPE medical exams, running inside a live TAO e-assessment platform. A Node.js service retrieves textbook context with RAG (ChromaDB, local embeddings), has a locally hosted LLM score each answer against the answer key, validates the output with Zod, and writes scores and written reasoning back to TAO through a PHP callback. Graded 600+ attempts within a 42-hour deadline.",
     image: "/work/ospe-grader.webp",

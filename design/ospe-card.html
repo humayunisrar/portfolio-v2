@@ -1,0 +1,63 @@
+<!doctype html>
+<!-- Source for public/work/ospe-grader.webp. Render at 1552x727 (see README note in git history). -->
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>OSPE grader card</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 100%; height: 100%; overflow: hidden; background: #15130f; cursor: none; }
+  .stage { position: relative; width: 100vw; height: 100vh; overflow: hidden; color: #f3efe7;
+    background: radial-gradient(900px 600px at 82% 40%, rgba(232,67,31,.28), transparent 62%), radial-gradient(700px 520px at 0% 110%, rgba(232,67,31,.14), transparent 60%), #15130f;
+    font-family: "Geist", system-ui, sans-serif; }
+  .grid { position:absolute; inset:0; opacity:.07; background-image: linear-gradient(#f3efe7 1px, transparent 1px), linear-gradient(90deg,#f3efe7 1px, transparent 1px); background-size: 48px 48px; }
+  .copy { position:absolute; left: 5.5vw; top: 50%; transform: translateY(-50%); width: 34vw; }
+  .tag { font-family:"Geist Mono",monospace; font-size: 1vw; letter-spacing:.18em; text-transform:uppercase; color:#e8431f; }
+  h1 { font-family:"Instrument Serif",serif; font-weight:400; font-size: 6.6vw; line-height:.9; margin-top: 1.5vw; letter-spacing:-.02em; }
+  h1 em { color:#e8431f; }
+  .sub { margin-top: 1.8vw; font-size: 1.3vw; line-height:1.45; color: rgba(243,239,231,.75); max-width: 29vw; }
+  .stats { display:flex; gap:1.4vw; margin-top: 2vw; }
+  .stat b { display:block; font-family:"Instrument Serif",serif; font-weight:400; font-size:3.2vw; line-height:1; }
+  .stat span { display:block; font-family:"Geist Mono",monospace; font-size:.75vw; letter-spacing:.1em; text-transform:uppercase; color:rgba(243,239,231,.6); margin-top:.35vw; max-width:11vw; }
+  .chips { display:flex; gap:.6vw; margin-top: 1.8vw; flex-wrap:wrap; }
+  .chip { font-family:"Geist Mono",monospace; font-size:.85vw; padding:.4vw .9vw; border:1px solid rgba(243,239,231,.3); border-radius:99px; color:rgba(243,239,231,.85); text-transform:uppercase; letter-spacing:.08em; }
+  .flow { position:absolute; right: 3.4vw; top: 50%; transform: translateY(-50%); width: 51vw; display:grid; grid-template-columns: repeat(3, 1fr); gap: 1.6vw 2.2vw; }
+  .node { position:relative; background:#f3efe7; color:#15130f; border-radius: 1vw; padding: 1.1vw 1.2vw 1.2vw; box-shadow: 0 1.6vw 3vw rgba(0,0,0,.45); min-height: 11.5vw; }
+  .node .n { font-family:"Geist Mono",monospace; font-size:.8vw; letter-spacing:.14em; color:#e8431f; }
+  .node h3 { font-family:"Instrument Serif",serif; font-weight:400; font-size:1.9vw; line-height:1; margin:.5vw 0 .6vw; }
+  .node p { font-size:.88vw; line-height:1.4; color:#5a554b; }
+  .node code { display:inline-block; font-family:"Geist Mono",monospace; font-size:.72vw; background:#e6e0d2; padding:.12vw .45vw; border-radius:.3vw; margin:.2vw .2vw 0 0; color:#3b372f; }
+  .node.hl { background:#e8431f; color:#fff; } .node.hl .n { color:#ffd9cf; } .node.hl p { color:#ffe6df; }
+  .node.r::after { content:""; position:absolute; top:50%; right:-2.1vw; width:1.9vw; height:.14vw; background:#e8431f; }
+  .node.r::before { content:""; position:absolute; top:calc(50% - .35vw); right:-2.1vw; border-left:.6vw solid #e8431f; border-top:.4vw solid transparent; border-bottom:.4vw solid transparent; }
+  .node.l::after { content:""; position:absolute; top:50%; left:-2.1vw; width:1.9vw; height:.14vw; background:#e8431f; }
+  .node.l::before { content:""; position:absolute; top:calc(50% - .35vw); left:-2.1vw; border-right:.6vw solid #e8431f; border-top:.4vw solid transparent; border-bottom:.4vw solid transparent; }
+  .node.d::after { content:""; position:absolute; left:50%; bottom:-1.6vw; width:.14vw; height:1.4vw; background:#e8431f; }
+  .node.d::before { content:""; position:absolute; left:calc(50% - .33vw); bottom:-1.7vw; border-top:.55vw solid #e8431f; border-left:.4vw solid transparent; border-right:.4vw solid transparent; }
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="grid"></div>
+  <div class="copy">
+    <p class="tag">Production · Private project</p>
+    <h1>OSPE <em>AI</em><br/>Grader</h1>
+    <p class="sub">LLM and RAG grading for medical OSPE exams, wired into a live TAO e-assessment platform.</p>
+    <div class="stats">
+      <div class="stat"><b>600+</b><span>attempts graded in 42 hours</span></div>
+      <div class="stat"><b>1,500+</b><span>concurrent students supported</span></div>
+    </div>
+    <div class="chips"><span class="chip">Node.js</span><span class="chip">PHP</span><span class="chip">MySQL</span><span class="chip">ChromaDB</span></div>
+  </div>
+  <div class="flow">
+    <div class="node r"><span class="n">01</span><h3>TAO exam</h3><p>Submitted answers and QTI items are sent to the grading API.</p></div>
+    <div class="node r"><span class="n">02</span><h3>Async queue</h3><p>Instant <code>202</code> reply, then a MySQL-backed queue with retries and stuck-job recovery.</p></div>
+    <div class="node d"><span class="n">03</span><h3>RAG retrieval</h3><p>Textbook PDFs chunked and embedded locally, searched in ChromaDB.</p><code>cosine</code><code>top 3</code></div>
+    <div class="node hl l"><span class="n">06</span><h3>PHP callback</h3><p>Writes scores and written reasoning back into TAO.</p></div>
+    <div class="node l"><span class="n">05</span><h3>Validate</h3><p>Zod-checked JSON, scores clamped to each item's max, safe fallback on failure.</p></div>
+    <div class="node"><span class="n">04</span><h3>LLM grader</h3><p>Locally hosted model scores each answer against the answer key and retrieved context.</p><code>local LLM</code></div>
+  </div>
+</div>
+</body>
+</html>
