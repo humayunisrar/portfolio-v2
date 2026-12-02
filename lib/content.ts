@@ -116,7 +116,8 @@ export const projects: Project[] = [
     title: "DentAId",
     kind: "AI dental X-ray analysis · Final-year project",
     description:
-      "Built the backend and AI pipeline for a four-person team: a Node.js/Express API, MongoDB, and a Python engine combining YOLOv8 and Random Forest to analyse dental X-rays.",
+      "Built the backend and AI pipeline for a four-person team: a Node.js/Express API, MongoDB, and a Python engine combining YOLOv8 and Random Forest to analyse dental X-rays. Detects conditions such as caries, infections and impacted teeth, with confidence scores and treatment suggestions.",
+    image: "/work/dentaid.webp",
     stack: ["React.js", "Node.js", "Python", "YOLOv8", "MongoDB"],
     metric: { value: "0.75", label: "mAP on dental X-ray detection" },
   },
