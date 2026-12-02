@@ -1,16 +1,20 @@
 "use client";
 
 import Image from "next/image";
-import { useRef, useState } from "react";
+import dynamic from "next/dynamic";
+import { useCallback, useRef, useState } from "react";
 import {
+  AnimatePresence,
   motion,
   useMotionValue,
   useReducedMotion,
   useSpring,
   useTransform,
 } from "motion/react";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, MousePointerClick } from "lucide-react";
 import type { Project } from "@/lib/content";
+
+const DentAidDemo = dynamic(() => import("./DentAidDemo"), { ssr: false });
 
 type Size = "wide" | "medium";
 
@@ -37,6 +41,9 @@ export function ProjectCard({
   const ref = useRef<HTMLDivElement>(null);
   const [hover, setHover] = useState(false);
   const linked = Boolean(p.href);
+  const interactive = linked || Boolean(p.demo);
+  const [demoOpen, setDemoOpen] = useState(false);
+  const closeDemo = useCallback(() => setDemoOpen(false), []);
 
   const px = useMotionValue(0.5);
   const py = useMotionValue(0.5);
@@ -67,9 +74,10 @@ export function ProjectCard({
           onPointerMove={onMove}
           onPointerEnter={(e) => e.pointerType === "mouse" && setHover(true)}
           onPointerLeave={onLeave}
+          onClick={p.demo ? () => setDemoOpen(true) : undefined}
           style={reduce ? undefined : { rotateX, rotateY, transformStyle: "preserve-3d" }}
           className={`relative overflow-hidden rounded-xl border border-line bg-paper-2 ${aspect[size]} ${
-            hover && linked ? "cursor-none" : ""
+            hover && interactive ? "cursor-none" : ""
           }`}
         >
           {p.image ? (
@@ -101,7 +109,7 @@ export function ProjectCard({
             </div>
           )}
 
-          {linked && (
+          {interactive && (
             <>
               <motion.span
                 aria-hidden
@@ -116,10 +124,29 @@ export function ProjectCard({
                   {(p.cta ?? "Open").split(" ")[0]} <ArrowUpRight className="ml-1 size-3.5" />
                 </motion.span>
               </motion.span>
-              <span className="absolute right-3 top-3 inline-flex size-10 items-center justify-center rounded-full bg-paper text-ink md:hidden">
-                <ArrowUpRight className="size-4" aria-hidden />
-              </span>
+              {!p.demo && (
+                <span className="absolute right-3 top-3 inline-flex size-10 items-center justify-center rounded-full bg-paper text-ink md:hidden">
+                  <ArrowUpRight className="size-4" aria-hidden />
+                </span>
+              )}
             </>
+          )}
+
+          {p.demo && (
+            <button
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation();
+                setDemoOpen(true);
+              }}
+              className="absolute bottom-4 left-4 z-20 inline-flex h-11 items-center gap-2 rounded-full bg-vermilion px-5 text-sm font-medium text-white shadow-lg transition-colors hover:bg-paper hover:text-ink"
+            >
+              <span className="relative flex size-2">
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-white opacity-70 motion-reduce:animate-none" />
+                <span className="relative inline-flex size-2 rounded-full bg-white" />
+              </span>
+              <MousePointerClick className="size-4" aria-hidden /> Try it
+            </button>
           )}
         </motion.div>
       </div>
@@ -144,6 +171,10 @@ export function ProjectCard({
     </>
   );
 
+  const demo = (
+    <AnimatePresence>{demoOpen && p.demo === "dentaid" && <DentAidDemo onClose={closeDemo} />}</AnimatePresence>
+  );
+
   return linked ? (
     <a
       href={p.href}
@@ -155,6 +186,9 @@ export function ProjectCard({
       {body}
     </a>
   ) : (
-    <div className="group block">{body}</div>
+    <div className="group block">
+      {body}
+      {demo}
+    </div>
   );
 }

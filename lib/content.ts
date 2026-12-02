@@ -107,6 +107,7 @@ export type Project = {
   stack: string[];
   href?: string;
   cta?: string;
+  demo?: "dentaid";
   metric?: { value: string; label: string };
 };
 
@@ -118,6 +119,8 @@ export const projects: Project[] = [
     description:
       "Built the backend and AI pipeline for a four-person team: a Node.js/Express API, MongoDB, and a Python engine combining YOLOv8 and Random Forest to analyse dental X-rays. Detects conditions such as caries, infections and impacted teeth, with confidence scores and treatment suggestions.",
     image: "/work/dentaid.webp",
+    cta: "Try it",
+    demo: "dentaid",
     stack: ["React.js", "Node.js", "Python", "YOLOv8", "MongoDB"],
     metric: { value: "0.75", label: "mAP on dental X-ray detection" },
   },
