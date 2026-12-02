@@ -110,11 +110,11 @@ export type Project = {
   metric?: { value: string; label: string };
 };
 
-// Featured projects (large cards)
-export const featured: Project[] = [
+// All projects, in display order (first one is shown large)
+export const projects: Project[] = [
   {
     title: "DentAId",
-    kind: "Final-year project · AI dental X-ray analysis",
+    kind: "AI dental X-ray analysis · Final-year project",
     description:
       "Built the backend and AI pipeline for a four-person team: a Node.js/Express API, MongoDB, and a Python engine combining YOLOv8 and Random Forest to analyse dental X-rays.",
     stack: ["React.js", "Node.js", "Python", "YOLOv8", "MongoDB"],
@@ -142,8 +142,8 @@ export const featured: Project[] = [
   },
 ];
 
-// Client WordPress sites (compact cards)
-export const clientSites: Project[] = [
+// Client WordPress sites (appended to the projects grid below)
+const clientSites: Project[] = [
   {
     title: "Ameera Art",
     kind: "Multilingual WooCommerce store",
@@ -151,7 +151,7 @@ export const clientSites: Project[] = [
     image: "/work/ameera.webp",
     stack: ["WordPress", "WooCommerce"],
     href: "https://www.ameeraart.com/",
-    cta: "Visit",
+    cta: "Visit site",
   },
   {
     title: "SLB Group",
@@ -160,7 +160,7 @@ export const clientSites: Project[] = [
     image: "/work/slbgroup.webp",
     stack: ["WordPress", "SEO"],
     href: "https://slbgroupinc.com/",
-    cta: "Visit",
+    cta: "Visit site",
   },
   {
     title: "NextGen Women",
@@ -169,7 +169,7 @@ export const clientSites: Project[] = [
     image: "/work/nextgen.webp",
     stack: ["WordPress", "SEO"],
     href: "https://nextgen-women.com/",
-    cta: "Visit",
+    cta: "Visit site",
   },
   {
     title: "Senior Investigators",
@@ -178,9 +178,11 @@ export const clientSites: Project[] = [
     image: "/work/senior.webp",
     stack: ["WordPress", "SEO"],
     href: "https://www.seniorinvestigations.com.au/",
-    cta: "Visit",
+    cta: "Visit site",
   },
 ];
+
+projects.push(...clientSites);
 
 export const skills = [
   {

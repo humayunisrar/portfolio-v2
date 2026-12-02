@@ -12,12 +12,11 @@ import {
 import { ArrowUpRight } from "lucide-react";
 import type { Project } from "@/lib/content";
 
-type Size = "wide" | "medium" | "small";
+type Size = "wide" | "medium";
 
 const aspect: Record<Size, string> = {
-  wide: "aspect-[16/7]",
+  wide: "aspect-[16/8]",
   medium: "aspect-[4/3]",
-  small: "aspect-[4/3]",
 };
 
 /**
@@ -60,8 +59,6 @@ export function ProjectCard({
     setHover(false);
   }
 
-  const small = size === "small";
-
   const body = (
     <>
       <div style={{ perspective: 1200 }}>
@@ -83,19 +80,17 @@ export function ProjectCard({
               sizes={
                 size === "wide"
                   ? "(min-width: 1280px) 1200px, 100vw"
-                  : size === "medium"
-                    ? "(min-width: 768px) 50vw, 100vw"
-                    : "(min-width: 1024px) 25vw, (min-width: 768px) 50vw, 100vw"
+                  : "(min-width: 768px) 50vw, 100vw"
               }
               className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.04]"
               priority={priority}
             />
           ) : (
             <div className="absolute inset-0 flex flex-col justify-between bg-ink p-8 text-paper md:p-12">
-              <p className="eyebrow !text-paper/50">{p.kind}</p>
+              <p className="eyebrow !text-paper/50">Final-year project</p>
               {p.metric && (
                 <div>
-                  <p className="display text-[clamp(5rem,14vw,11rem)] leading-[0.85] text-vermilion">
+                  <p className="display text-[clamp(4.5rem,12vw,9rem)] leading-[0.85] text-vermilion">
                     {p.metric.value}
                   </p>
                   <p className="mt-3 font-mono text-xs uppercase tracking-[0.16em] text-paper/60">
@@ -130,17 +125,12 @@ export function ProjectCard({
       </div>
 
       <div className="mt-5 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
-        <h3
-          className={`display transition-colors group-hover:text-vermilion ${
-            small ? "text-3xl" : "text-4xl md:text-5xl"
-          }`}
-        >
+        <h3 className="display text-4xl transition-colors group-hover:text-vermilion md:text-5xl">
           {p.title}
         </h3>
-        {p.image && !small && <span className="eyebrow">{p.kind}</span>}
+        <span className="eyebrow">{p.kind}</span>
       </div>
-      {small && <p className="eyebrow mt-1">{p.kind}</p>}
-      <p className={`mt-3 text-ink-2 ${small ? "text-sm" : "max-w-2xl"}`}>{p.description}</p>
+      <p className="mt-3 max-w-2xl text-ink-2">{p.description}</p>
       <ul className="mt-4 flex flex-wrap gap-2">
         {p.stack.map((s) => (
           <li
