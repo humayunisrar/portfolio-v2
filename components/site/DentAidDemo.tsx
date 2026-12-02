@@ -56,6 +56,14 @@ export default function DentAidDemo({ onClose }: { onClose: () => void }) {
   }, []);
 
   const activeDet = DETECTIONS.find((d) => d.id === activeBox) ?? null;
+  const boxesBySize = useMemo(
+    () =>
+      [...DETECTIONS].sort(
+        (a, b) => (b.box[2] - b.box[0]) * (b.box[3] - b.box[1]) - (a.box[2] - a.box[0]) * (a.box[3] - a.box[1]),
+      ),
+    [],
+  );
+  const detailClass: ClassKey | null = activeClass ?? activeDet?.cls ?? null;
   const showBoxes = phase === "done" && annotated;
 
   const tip = activeDet
@@ -161,7 +169,7 @@ export default function DentAidDemo({ onClose }: { onClose: () => void }) {
               {/* detection boxes */}
               <AnimatePresence>
                 {showBoxes &&
-                  DETECTIONS.map((d, i) => {
+                  boxesBySize.map((d, i) => {
                     const info = CLASS_INFO[d.cls];
                     const on = activeBox === d.id || activeClass === d.cls;
                     const [x1, y1, x2, y2] = d.box;
@@ -296,7 +304,7 @@ export default function DentAidDemo({ onClose }: { onClose: () => void }) {
             ) : (
               <ul className="divide-y divide-line">
                 {groups.map((g) => {
-                  const open = activeClass === g.cls || (activeDet && activeDet.cls === g.cls);
+                  const open = detailClass === g.cls;
                   const avg = Math.round((g.items.reduce((s, d) => s + d.conf, 0) / g.items.length) * 100);
                   return (
                     <li key={g.cls}>
@@ -324,13 +332,28 @@ export default function DentAidDemo({ onClose }: { onClose: () => void }) {
                           <span className="mt-0.5 block text-xs text-ink-2">
                             {g.items.length === 1 ? regionOf(g.items[0].box) : "Several regions"} · avg {avg}%
                           </span>
-                          {open && <span className="mt-2 block text-xs leading-snug text-ink-2">{g.info.note}</span>}
                         </span>
                       </button>
                     </li>
                   );
                 })}
               </ul>
+            )}
+
+            {phase === "done" && (
+              <div className="h-[92px] overflow-hidden border-t border-line px-4 py-3">
+                {detailClass ? (
+                  <>
+                    <p className="flex items-center gap-2 text-sm font-semibold">
+                      <span className="size-2.5 rounded-full" style={{ background: CLASS_INFO[detailClass].color }} />
+                      {CLASS_INFO[detailClass].label}
+                    </p>
+                    <p className="mt-1 text-xs leading-snug text-ink-2">{CLASS_INFO[detailClass].note}</p>
+                  </>
+                ) : (
+                  <p className="text-xs leading-snug text-ink-2">Hover a highlighted area on the X-ray, or a finding here, to see what it means.</p>
+                )}
+              </div>
             )}
           </aside>
         </div>
