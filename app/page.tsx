@@ -3,8 +3,8 @@ import { ScrollProgress } from "@/components/site/ScrollProgress";
 import { Hero } from "@/components/site/Hero";
 import { Marquee } from "@/components/site/Marquee";
 import { Work } from "@/components/site/Work";
-import { Services } from "@/components/site/Services";
-import { Process } from "@/components/site/Process";
+import { Experience } from "@/components/site/Experience";
+import { Education } from "@/components/site/Education";
 import { Stack } from "@/components/site/Stack";
 import { Contact } from "@/components/site/Contact";
 import { contact, site } from "@/lib/content";
@@ -20,10 +20,12 @@ export default function Home() {
             "@type": "Person",
             name: site.name,
             url: site.url,
-            description: "Frontend and full-stack web developer.",
+            jobTitle: "Full-Stack Developer",
+            address: { "@type": "PostalAddress", addressLocality: "Karachi", addressCountry: "PK" },
+            description: "Full-stack developer building React, Next.js and Node.js applications with LLM and RAG integration.",
             email: contact.email,
             sameAs: [contact.linkedin, contact.github],
-            knowsAbout: ["Web design", "Web development", "Next.js", "React", "Node.js", "AI", "LLMs", "RAG"],
+            knowsAbout: ["React", "Next.js", "Node.js", "TypeScript", "MongoDB", "MySQL", "PHP", "LLM integration", "RAG"],
           }),
         }}
       />
@@ -32,10 +34,10 @@ export default function Home() {
       <main>
         <Hero />
         <Marquee />
+        <Experience />
         <Work />
-        <Services />
-        <Process />
         <Stack />
+        <Education />
         <Contact />
       </main>
     </>

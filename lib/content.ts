@@ -1,237 +1,232 @@
-// All site copy lives here, carried over from the previous portfolio.
+// All site copy lives here, sourced from Humayun's latest resume.
 // Edit this file to change anything on the page.
 
 export const site = {
   name: "Humayun Israr",
-  role: "Frontend & full-stack developer",
+  role: "Full-Stack Developer",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://humayun-portfolio.netlify.app",
-  title: "Humayun Israr | Frontend & Full-Stack Web Developer",
+  title: "Humayun Israr | Full-Stack Developer (React, Next.js, Node.js, LLM & RAG)",
   description:
-    "Portfolio of Humayun Israr: frontend and full-stack developer building fast, polished web apps with React, Next.js and Node.js.",
+    "Full-stack developer in Karachi building React, Next.js and Node.js applications with hands-on LLM and RAG integration. Open to full-time roles.",
 };
 
 export const contact = {
   email: "humayunisrar31@gmail.com",
+  phone: "+92 320 124 0858",
+  location: "Karachi, Pakistan",
   linkedin: "https://www.linkedin.com/in/humayun-israr-466276218/",
   github: "https://github.com/humayunisrar",
   bookingUrl: "https://calendly.com/humayunisrar31/project-discussion",
-  whatsapp: "923363204705",
-  whatsappMessage:
-    "Hi Humayun, I found your website and I'd like to discuss a project.",
+  resume: "/Humayun-Israr-Resume.pdf",
+  whatsapp: "923201240858",
+  whatsappMessage: "Hi Humayun, I came across your portfolio and I'd like to get in touch.",
 };
 
 export const nav = [
-  { label: "Work", href: "#work" },
-  { label: "Services", href: "#services" },
-  { label: "Process", href: "#process" },
-  { label: "Stack", href: "#stack" },
+  { label: "Experience", href: "#experience" },
+  { label: "Projects", href: "#projects" },
+  { label: "Skills", href: "#skills" },
+  { label: "Education", href: "#education" },
   { label: "Contact", href: "#contact" },
 ];
 
 export const hero = {
-  status: "Open to work · Freelance projects",
-  eyebrow: "Frontend & full-stack developer",
-  headline: "I build fast, polished web apps.",
+  status: "Open to full-time roles",
+  eyebrow: "Full-stack developer · Karachi, Pakistan",
   intro:
-    "React, Next.js and Node.js developer. Final-year Computer Engineering student and junior software developer, based in Pakistan.",
+    "I build React, Next.js and Node.js applications, and I've shipped LLM and RAG features into production. Built an AI-assisted exam grader that graded 600+ attempts within a 42-hour deadline, and delivered 10+ client websites as a freelancer.",
 };
+
+export const stats = [
+  { value: "600+", label: "Exam attempts graded by my AI grader in 42 hours" },
+  { value: "1,500+", label: "Concurrent students supported live during exams" },
+  { value: "40%", label: "Faster React page loads after optimisation" },
+  { value: "10+", label: "Client websites delivered" },
+];
+
+export const marqueeWords = [
+  "React.js",
+  "Next.js",
+  "Node.js",
+  "TypeScript",
+  "LLM Integration",
+  "RAG",
+  "MongoDB",
+  "MySQL",
+  "PHP",
+  "WordPress",
+];
+
+export type Role = {
+  title: string;
+  company: string;
+  period: string;
+  current?: boolean;
+  summary?: string;
+  points: string[];
+  tags: string[];
+};
+
+export const experience: Role[] = [
+  {
+    title: "Junior Software Developer",
+    company: "Nasfia Pvt Ltd",
+    period: "Mar 2026 – Present",
+    current: true,
+    summary:
+      "Production e-assessment platform (TAO) used by a client running exams with 1,500+ concurrent students.",
+    points: [
+      "Built an AI-assisted OSPE (Objective Structured Practical Examination) grader: a Node.js service uses a locally hosted LLM to check answers against the answer key and return a score with written reasoning.",
+      "Implemented a Retrieval-Augmented Generation (RAG) pipeline: textbook PDFs are chunked, embedded locally and stored in ChromaDB to ground each grading call, with an answer-key-only fallback when no passage qualifies.",
+      "Added output safeguards: Zod-validated JSON, scores clamped to each item's maximum marks, and a fallback state so model failures never publish grades to TAO.",
+      "Designed an asynchronous MySQL-backed grading queue (retries, stuck-job recovery) and a PHP callback that writes scores and feedback into TAO. Graded 600+ attempts within a 42-hour deadline.",
+      "Customised TAO modules (taoDelivery, taoQtiTest) in PHP for QTI delivery and scoring, and built attempt-reopening and deadline-extension features.",
+      "Provided live support during exams with 1,500+ concurrent students, working directly with the client team to resolve issues.",
+    ],
+    tags: ["Node.js", "PHP", "MySQL", "LLM", "RAG", "ChromaDB", "Zod"],
+  },
+  {
+    title: "Freelance Web Developer",
+    company: "Self-employed",
+    period: "Nov 2024 – Present",
+    current: true,
+    points: [
+      "Delivered 10+ client websites on WordPress and React.js, owning the full lifecycle from scoping to deployment.",
+      "Reduced React page load times by 40% through Next.js lazy loading, image optimisation and code splitting.",
+      "Improved Core Web Vitals and organic traffic through performance tuning, SEO and semantic HTML.",
+    ],
+    tags: ["React.js", "Next.js", "WordPress", "SEO", "Core Web Vitals"],
+  },
+];
 
 export type Project = {
   title: string;
-  year?: string;
   kind: string;
   description: string;
-  image: string;
+  image?: string;
   stack: string[];
-  href: string;
-  cta: string;
+  href?: string;
+  cta?: string;
+  metric?: { value: string; label: string };
 };
 
-export const projects: Project[] = [
+// Featured projects (large cards)
+export const featured: Project[] = [
   {
-    title: "NextGen Women",
-    kind: "Career platform",
+    title: "DentAId",
+    kind: "Final-year project · AI dental X-ray analysis",
     description:
-      "A career-advancement platform giving women the resources, community and support to grow in the workplace.",
-    image: "/work/nextgen.webp",
-    stack: ["WordPress", "CSS"],
-    href: "https://nextgen-women.com/",
-    cta: "Visit site",
-  },
-  {
-    title: "Sleet",
-    kind: "Logistics company site",
-    description:
-      "A digital presence for a Saudi cold-chain logistics company, reflecting its innovation-first, tech-driven approach.",
-    image: "/work/sleet.webp",
-    stack: ["React", "Tailwind", "JavaScript"],
-    href: "https://sleet-sa.com/",
-    cta: "Visit site",
-  },
-  {
-    title: "Ameera Art",
-    kind: "E-commerce & lessons",
-    description:
-      "An online home for a KSA English calligrapher: lessons, handmade products, and printed and digital art in one storefront.",
-    image: "/work/ameera.webp",
-    stack: ["WordPress", "WooCommerce", "CSS"],
-    href: "https://www.ameeraart.com/",
-    cta: "Visit site",
-  },
-  {
-    title: "SLB Group",
-    kind: "Corporate site",
-    description:
-      "A corporate site for a data-driven consultancy helping small and mid-sized businesses cut costs and streamline operations.",
-    image: "/work/slbgroup.webp",
-    stack: ["WordPress", "CSS"],
-    href: "https://slbgroupinc.com/",
-    cta: "Visit site",
-  },
-  {
-    title: "Senior Investigators",
-    kind: "Service business site",
-    description:
-      "A credible, easy-to-navigate site for a Gold Coast investigation agency covering background checks, surveillance and skip tracing.",
-    image: "/work/senior.webp",
-    stack: ["WordPress", "CSS"],
-    href: "https://www.seniorinvestigations.com.au/",
-    cta: "Visit site",
+      "Built the backend and AI pipeline for a four-person team: a Node.js/Express API, MongoDB, and a Python engine combining YOLOv8 and Random Forest to analyse dental X-rays.",
+    stack: ["React.js", "Node.js", "Python", "YOLOv8", "MongoDB"],
+    metric: { value: "0.75", label: "mAP on dental X-ray detection" },
   },
   {
     title: "Job Portal",
-    kind: "Full-stack app",
+    kind: "Full-stack MERN app",
     description:
-      "A full-stack portal connecting job seekers and employers, with applications, postings and job-market data visualisations.",
+      "A full-stack MERN portal with role-based access, application tracking, JWT authentication and newsletter cron jobs.",
     image: "/work/job.webp",
-    stack: ["React", "Node.js", "MongoDB", "JavaScript"],
+    stack: ["MongoDB", "Express.js", "React.js", "Node.js", "Tailwind CSS"],
     href: "https://jobportalfront.onrender.com",
     cta: "Open app",
   },
   {
-    title: "Job Hunting App",
-    kind: "Mobile app",
+    title: "Sleet",
+    kind: "Marketing site · cold-logistics startup",
     description:
-      "A clean job-search app for the tech industry, built around a simple, intuitive way to discover opportunities.",
-    image: "/work/jobfinder.jpg",
-    stack: ["React Native", "Tailwind", "JavaScript"],
-    href: "https://github.com/humayunisrar/OOP-EXPO/tree/master",
-    cta: "View code",
-  },
-  {
-    title: "HooBank",
-    kind: "Practice project",
-    description:
-      "A modern, secure fintech landing page, built as a hands-on React.js practice project.",
-    image: "/work/hoobank.webp",
-    stack: ["React", "Tailwind", "JavaScript"],
-    href: "https://hoobank-project1.netlify.app/",
+      "A mobile-first React.js marketing site for a cold-logistics startup in Saudi Arabia, with dynamic data handling.",
+    image: "/work/sleet.webp",
+    stack: ["React.js", "Tailwind CSS"],
+    href: "https://sleet-sa.com/",
     cta: "Visit site",
   },
 ];
 
-export const services = [
+// Client WordPress sites (compact cards)
+export const clientSites: Project[] = [
   {
-    title: "Custom development",
-    text: "Fast, modern React and Next.js builds with clean code, smooth animation and real performance. Built around your needs, not a template.",
-    tags: ["React", "Next.js", "Tailwind"],
+    title: "Ameera Art",
+    kind: "Multilingual WooCommerce store",
+    description: "Lessons, handmade products and printed and digital art in one storefront.",
+    image: "/work/ameera.webp",
+    stack: ["WordPress", "WooCommerce"],
+    href: "https://www.ameeraart.com/",
+    cta: "Visit",
   },
   {
-    title: "Brand-led web design",
-    text: "Interfaces shaped around your identity, so visitors trust you at first glance and know exactly what to do next.",
-    tags: ["UI/UX", "Responsive", "Prototyping"],
+    title: "SLB Group",
+    kind: "SEO-optimised WordPress site",
+    description: "Corporate site for a data-driven consultancy for small and mid-sized businesses.",
+    image: "/work/slbgroup.webp",
+    stack: ["WordPress", "SEO"],
+    href: "https://slbgroupinc.com/",
+    cta: "Visit",
   },
   {
-    title: "Brand recognition",
-    text: "A consistent visual identity across every touchpoint, so people recognise you instantly and remember you after they leave.",
-    tags: ["Identity", "Visual language", "Consistency"],
+    title: "NextGen Women",
+    kind: "SEO-optimised WordPress site",
+    description: "A career-advancement platform and community for women in the workplace.",
+    image: "/work/nextgen.webp",
+    stack: ["WordPress", "SEO"],
+    href: "https://nextgen-women.com/",
+    cta: "Visit",
   },
   {
-    title: "E-commerce stores",
-    text: "Online stores built to convert, with smooth product pages, secure checkout and a buying journey customers enjoy.",
-    tags: ["Storefronts", "Checkout", "Conversion"],
-  },
-  {
-    title: "SEO & growth",
-    text: "Technical SEO, speed and analytics that help you rank higher, get found, and measure what actually drives growth.",
-    tags: ["SEO", "Performance", "Analytics"],
-  },
-  {
-    title: "Digital marketing",
-    text: "Campaigns, landing pages and content that put your brand in front of the right audience and turn attention into enquiries.",
-    tags: ["Campaigns", "Landing pages", "Content"],
-  },
-  {
-    title: "AI & automation",
-    text: "Chatbots, LLM integrations and RAG systems that answer from your own documents, plus automations that remove repetitive work so your team can focus on what matters.",
-    tags: ["LLMs", "RAG", "AI chatbots", "Workflow automation"],
-  },
-];
-
-export const approach = [
-  {
-    phase: "01",
-    title: "Discover & design",
-    text: "We start by understanding your brand, audience and goals, then shape a clear plan and a design you approve before a single line of code is written.",
-  },
-  {
-    phase: "02",
-    title: "Build & test",
-    text: "Clean, fast code built to the design, then tested across devices and browsers so everything works exactly the way it should.",
-  },
-  {
-    phase: "03",
-    title: "Launch & support",
-    text: "We launch smoothly and stay close afterwards: monitoring performance, fixing issues and improving the site as your business grows.",
+    title: "Senior Investigators",
+    kind: "SEO-optimised WordPress site",
+    description: "A credible, easy-to-navigate site for a Gold Coast investigation agency.",
+    image: "/work/senior.webp",
+    stack: ["WordPress", "SEO"],
+    href: "https://www.seniorinvestigations.com.au/",
+    cta: "Visit",
   },
 ];
 
-export const principles = [
+export const skills = [
   {
-    title: "Strategy first, pixels second.",
-    text: "Every project starts with your goals, not a template. Clear communication, honest timelines and a partner who thinks like part of your team.",
+    group: "Languages",
+    items: ["JavaScript (ES6+)", "TypeScript", "PHP", "Python", "SQL", "HTML5", "CSS3"],
   },
   {
-    title: "Obsessed with craft.",
-    text: "Pixel-level polish, smooth motion and code that stays fast long after launch.",
+    group: "Frontend",
+    items: [
+      "React.js",
+      "Next.js",
+      "Tailwind CSS",
+      "Responsive design",
+      "WordPress (themes, plugins, WooCommerce)",
+    ],
   },
   {
-    title: "End to end.",
-    text: "Brand, design, development and growth under one roof, so nothing gets lost between handoffs.",
+    group: "Backend & databases",
+    items: ["Node.js", "Express.js", "REST APIs", "JWT authentication", "MongoDB", "MySQL"],
   },
   {
-    title: "Your time zone is my time zone.",
-    text: "Remote-first and responsive, working with clients around the world.",
+    group: "AI / LLM",
+    items: ["LLM integration (LM Studio)", "Retrieval-Augmented Generation (RAG)", "ChromaDB"],
+  },
+  {
+    group: "Tools",
+    items: ["Git", "GitHub", "Figma", "Power BI", "SEO", "Core Web Vitals"],
   },
 ];
 
-export const stack = [
-  { name: "React", icon: "/stack/react.svg" },
-  { name: "Next.js", icon: "" },
-  { name: "TypeScript", icon: "/stack/ts.svg" },
-  { name: "JavaScript", icon: "/stack/js.svg" },
-  { name: "Tailwind", icon: "/stack/tailwind.svg" },
-  { name: "Node.js", icon: "/stack/node.png" },
-  { name: "MongoDB", icon: "/stack/mongo.png" },
-  { name: "WordPress", icon: "/stack/wordpress.svg" },
-  { name: "HTML5", icon: "/stack/html.svg" },
-  { name: "CSS3", icon: "/stack/css.svg" },
-  { name: "Git", icon: "/stack/git.svg" },
-  { name: "PHP", icon: "" },
-  { name: "LLMs & RAG", icon: "" },
-];
-
-export const stats = [
-  { value: projects.length, suffix: "", label: "Projects shipped" },
-  { value: 3, suffix: "", label: "Phase process" },
-  { value: 100, suffix: "%", label: "Responsive builds" },
-];
+export const education = {
+  degree: "Bachelor of Computer Engineering",
+  school: "Sir Syed University of Engineering & Technology",
+  period: "Oct 2022 – Aug 2026",
+  coursework: [
+    "Data Structures",
+    "Web Engineering",
+    "Database Systems",
+    "Computer Networks",
+    "Software Engineering",
+  ],
+};
 
 export const projectTypes = [
-  "Website / landing page",
-  "Web app",
-  "E-commerce store",
-  "Branding & marketing",
-  "AI / LLM / RAG integration",
+  "Full-time role",
+  "Contract / freelance work",
+  "Interview invitation",
   "Something else",
 ];

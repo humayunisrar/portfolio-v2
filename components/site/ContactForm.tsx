@@ -67,7 +67,7 @@ export function ContactForm() {
       </div>
 
       <label className="mt-5 block">
-        <span className={label}>I need help with</span>
+        <span className={label}>I&apos;m reaching out about</span>
         <select name="project-type" defaultValue={projectTypes[0]} className={field}>
           {projectTypes.map((t) => (
             <option key={t} value={t} className="bg-ink text-paper">
@@ -78,12 +78,12 @@ export function ContactForm() {
       </label>
 
       <label className="mt-5 block">
-        <span className={label}>Project details</span>
+        <span className={label}>Message</span>
         <textarea
           name="message"
           required
           rows={5}
-          placeholder="Goals, timeline, budget, links to inspiration..."
+          placeholder="Role, company, timeline, anything that helps me reply well..."
           className={`${field} resize-none`}
         />
       </label>

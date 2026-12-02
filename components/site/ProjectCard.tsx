@@ -12,21 +12,37 @@ import {
 import { ArrowUpRight } from "lucide-react";
 import type { Project } from "@/lib/content";
 
+type Size = "wide" | "medium" | "small";
+
+const aspect: Record<Size, string> = {
+  wide: "aspect-[16/7]",
+  medium: "aspect-[4/3]",
+  small: "aspect-[4/3]",
+};
+
 /**
- * Project card with a 3D tilt that follows the pointer and a "View" bubble
- * that trails the cursor while it is over the screenshot.
+ * Project card with a 3D tilt that follows the pointer and a bubble that
+ * trails the cursor while it is over the preview. Works with or without a
+ * screenshot, and with or without an outbound link.
  */
-export function ProjectCard({ p, priority, large }: { p: Project; priority?: boolean; large?: boolean }) {
+export function ProjectCard({
+  p,
+  size = "medium",
+  priority,
+}: {
+  p: Project;
+  size?: Size;
+  priority?: boolean;
+}) {
   const reduce = useReducedMotion();
   const ref = useRef<HTMLDivElement>(null);
   const [hover, setHover] = useState(false);
+  const linked = Boolean(p.href);
 
   const px = useMotionValue(0.5);
   const py = useMotionValue(0.5);
-  const rotateX = useSpring(useTransform(py, [0, 1], [5, -5]), { stiffness: 180, damping: 20 });
-  const rotateY = useSpring(useTransform(px, [0, 1], [-6, 6]), { stiffness: 180, damping: 20 });
-
-  // Cursor bubble position, in pixels relative to the image box.
+  const rotateX = useSpring(useTransform(py, [0, 1], [4, -4]), { stiffness: 180, damping: 20 });
+  const rotateY = useSpring(useTransform(px, [0, 1], [-5, 5]), { stiffness: 180, damping: 20 });
   const cx = useSpring(useMotionValue(0), { stiffness: 260, damping: 26 });
   const cy = useSpring(useMotionValue(0), { stiffness: 260, damping: 26 });
 
@@ -44,14 +60,10 @@ export function ProjectCard({ p, priority, large }: { p: Project; priority?: boo
     setHover(false);
   }
 
-  return (
-    <a
-      href={p.href}
-      target="_blank"
-      rel="noopener noreferrer"
-      className="group block"
-      aria-label={`${p.title}: ${p.cta}`}
-    >
+  const small = size === "small";
+
+  const body = (
+    <>
       <div style={{ perspective: 1200 }}>
         <motion.div
           ref={ref}
@@ -59,46 +71,76 @@ export function ProjectCard({ p, priority, large }: { p: Project; priority?: boo
           onPointerEnter={(e) => e.pointerType === "mouse" && setHover(true)}
           onPointerLeave={onLeave}
           style={reduce ? undefined : { rotateX, rotateY, transformStyle: "preserve-3d" }}
-          className={`relative overflow-hidden rounded-xl border border-line bg-paper-2 ${
-            large ? "aspect-[16/8]" : "aspect-[4/3]"
-          } ${hover ? "cursor-none" : ""}`}
+          className={`relative overflow-hidden rounded-xl border border-line bg-paper-2 ${aspect[size]} ${
+            hover && linked ? "cursor-none" : ""
+          }`}
         >
-          <Image
-            src={p.image}
-            alt={`${p.title} website preview`}
-            fill
-            sizes={large ? "(min-width: 1280px) 1200px, 100vw" : "(min-width: 768px) 50vw, 100vw"}
-            className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.04]"
-            priority={priority}
-          />
+          {p.image ? (
+            <Image
+              src={p.image}
+              alt={`${p.title} preview`}
+              fill
+              sizes={
+                size === "wide"
+                  ? "(min-width: 1280px) 1200px, 100vw"
+                  : size === "medium"
+                    ? "(min-width: 768px) 50vw, 100vw"
+                    : "(min-width: 1024px) 25vw, (min-width: 768px) 50vw, 100vw"
+              }
+              className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+              priority={priority}
+            />
+          ) : (
+            <div className="absolute inset-0 flex flex-col justify-between bg-ink p-8 text-paper md:p-12">
+              <p className="eyebrow !text-paper/50">{p.kind}</p>
+              {p.metric && (
+                <div>
+                  <p className="display text-[clamp(5rem,14vw,11rem)] leading-[0.85] text-vermilion">
+                    {p.metric.value}
+                  </p>
+                  <p className="mt-3 font-mono text-xs uppercase tracking-[0.16em] text-paper/60">
+                    {p.metric.label}
+                  </p>
+                </div>
+              )}
+            </div>
+          )}
 
-          {/* trailing cursor bubble (mouse only) */}
-          <motion.span
-            aria-hidden
-            style={{ x: cx, y: cy }}
-            className="pointer-events-none absolute left-0 top-0 z-10 hidden md:block"
-          >
-            <motion.span
-              animate={{ scale: hover ? 1 : 0, opacity: hover ? 1 : 0 }}
-              transition={{ type: "spring", stiffness: 300, damping: 22 }}
-              className="-ml-12 -mt-12 flex size-24 items-center justify-center rounded-full bg-vermilion font-mono text-xs uppercase tracking-[0.16em] text-white"
-            >
-              {p.cta.split(" ")[0]} <ArrowUpRight className="ml-1 size-3.5" />
-            </motion.span>
-          </motion.span>
-
-          {/* touch / keyboard fallback */}
-          <span className="absolute right-4 top-4 inline-flex size-11 items-center justify-center rounded-full bg-paper text-ink md:hidden">
-            <ArrowUpRight className="size-5" aria-hidden />
-          </span>
+          {linked && (
+            <>
+              <motion.span
+                aria-hidden
+                style={{ x: cx, y: cy }}
+                className="pointer-events-none absolute left-0 top-0 z-10 hidden md:block"
+              >
+                <motion.span
+                  animate={{ scale: hover ? 1 : 0, opacity: hover ? 1 : 0 }}
+                  transition={{ type: "spring", stiffness: 300, damping: 22 }}
+                  className="-ml-10 -mt-10 flex size-20 items-center justify-center rounded-full bg-vermilion font-mono text-[11px] uppercase tracking-[0.14em] text-white"
+                >
+                  {(p.cta ?? "Open").split(" ")[0]} <ArrowUpRight className="ml-1 size-3.5" />
+                </motion.span>
+              </motion.span>
+              <span className="absolute right-3 top-3 inline-flex size-10 items-center justify-center rounded-full bg-paper text-ink md:hidden">
+                <ArrowUpRight className="size-4" aria-hidden />
+              </span>
+            </>
+          )}
         </motion.div>
       </div>
 
       <div className="mt-5 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
-        <h3 className="display text-4xl transition-colors group-hover:text-vermilion md:text-5xl">{p.title}</h3>
-        <span className="eyebrow">{p.kind}</span>
+        <h3
+          className={`display transition-colors group-hover:text-vermilion ${
+            small ? "text-3xl" : "text-4xl md:text-5xl"
+          }`}
+        >
+          {p.title}
+        </h3>
+        {p.image && !small && <span className="eyebrow">{p.kind}</span>}
       </div>
-      <p className="mt-3 max-w-2xl text-ink-2">{p.description}</p>
+      {small && <p className="eyebrow mt-1">{p.kind}</p>}
+      <p className={`mt-3 text-ink-2 ${small ? "text-sm" : "max-w-2xl"}`}>{p.description}</p>
       <ul className="mt-4 flex flex-wrap gap-2">
         {p.stack.map((s) => (
           <li
@@ -109,6 +151,20 @@ export function ProjectCard({ p, priority, large }: { p: Project; priority?: boo
           </li>
         ))}
       </ul>
+    </>
+  );
+
+  return linked ? (
+    <a
+      href={p.href}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="group block"
+      aria-label={`${p.title}: ${p.cta ?? "Open"}`}
+    >
+      {body}
     </a>
+  ) : (
+    <div className="group block">{body}</div>
   );
 }

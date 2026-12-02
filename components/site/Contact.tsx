@@ -1,4 +1,4 @@
-import { ArrowUpRight, CalendarDays, Mail } from "lucide-react";
+import { ArrowUpRight, CalendarDays, Download, Mail } from "lucide-react";
 import { contact, site } from "@/lib/content";
 import { ContactForm } from "./ContactForm";
 import { Reveal } from "./Reveal";
@@ -22,12 +22,12 @@ export function Contact() {
 
         <Reveal>
           <h2 className="display mt-6 text-[clamp(3.5rem,10vw,9rem)] leading-[0.9]">
-            Have a project <br />
-            in mind? <em className="text-vermilion">Let&apos;s talk.</em>
+            Hiring? <br />
+            <em className="text-vermilion">Let&apos;s talk.</em>
           </h2>
           <p className="mt-6 max-w-xl text-lg text-paper/70">
-            Tell me about it. You&apos;ll get a personal reply, not an auto-responder. Prefer to talk it
-            through? Book a call.
+            I&apos;m looking for a full-time full-stack role. Send a message and you&apos;ll get a personal
+            reply, or grab a time for an intro call.
           </p>
         </Reveal>
 
@@ -45,15 +45,30 @@ export function Contact() {
             >
               <span>
                 <CalendarDays className="mb-6 size-8" aria-hidden />
-                <span className="display block text-4xl leading-tight">Book a call</span>
+                <span className="display block text-4xl leading-tight">Book an intro call</span>
                 <span className="mt-2 block text-white/85">
-                  Pick a time that suits you. A free project discussion, no strings attached.
+                  Pick a time that suits you for a quick chat about the role.
                 </span>
               </span>
               <ArrowUpRight
                 className="size-7 shrink-0 transition-transform group-hover:-translate-y-1 group-hover:translate-x-1"
                 aria-hidden
               />
+            </a>
+
+            <a
+              href={contact.resume}
+              download
+              className="group flex items-center justify-between gap-4 rounded-2xl border border-paper/15 p-6 transition-colors hover:border-paper/40"
+            >
+              <span className="flex items-center gap-4">
+                <Download className="size-6 shrink-0 text-vermilion" aria-hidden />
+                <span>
+                  <span className="eyebrow block !text-paper/50">Resume</span>
+                  <span className="block">Download PDF</span>
+                </span>
+              </span>
+              <ArrowUpRight className="size-5 shrink-0 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden />
             </a>
 
             <a

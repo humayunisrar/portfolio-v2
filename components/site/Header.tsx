@@ -40,12 +40,11 @@ export function Header() {
 
         <Magnet padding={40} magnetStrength={4}>
           <a
-            href={contact.bookingUrl}
-            target="_blank"
-            rel="noopener noreferrer"
+            href={contact.resume}
+            download
             className="inline-flex h-10 items-center rounded-full bg-ink px-5 text-sm font-medium text-paper transition-colors hover:bg-vermilion"
           >
-            Book a call
+            Resume
           </a>
         </Magnet>
       </div>
