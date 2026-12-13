@@ -70,7 +70,7 @@ export type Role = {
 export const experience: Role[] = [
   {
     title: "Junior Software Developer",
-    company: "Software company",
+    company: "Nasfia Pvt Ltd",
     period: "Mar 2026 – Present",
     current: true,
     summary:
