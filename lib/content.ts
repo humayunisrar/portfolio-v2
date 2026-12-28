@@ -14,7 +14,7 @@ export const contact = {
   email: "humayunisrar31@gmail.com",
   phone: "+92 320 124 0858",
   location: "Karachi, Pakistan",
-  linkedin: "https://www.linkedin.com/in/humayun-israr-466276218/",
+  linkedin: "https://www.linkedin.com/in/humayun-israr/",
   github: "https://github.com/humayunisrar",
   bookingUrl: "https://calendly.com/humayunisrar31/project-discussion",
   resume: "/Humayun-Israr-Resume.pdf",
