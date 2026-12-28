@@ -17,15 +17,19 @@ export default function Home() {
         dangerouslySetInnerHTML={{
           __html: JSON.stringify({
             "@context": "https://schema.org",
-            "@type": "Person",
-            name: site.name,
-            url: site.url,
-            jobTitle: "Full-Stack Developer",
-            address: { "@type": "PostalAddress", addressLocality: "Karachi", addressCountry: "PK" },
-            description: "Full-stack developer building React, Next.js and Node.js applications with LLM and RAG integration.",
-            email: contact.email,
-            sameAs: [contact.linkedin, contact.github],
-            knowsAbout: ["React", "Next.js", "Node.js", "TypeScript", "MongoDB", "MySQL", "PHP", "LLM integration", "RAG"],
+            "@type": "ProfilePage",
+            mainEntity: {
+              "@type": "Person",
+              name: site.name,
+              url: site.url,
+              jobTitle: "Full-Stack Developer",
+              address: { "@type": "PostalAddress", addressLocality: "Karachi", addressCountry: "PK" },
+              description: "Full-stack developer building React, Next.js and Node.js applications with LLM and RAG integration.",
+              email: contact.email,
+              sameAs: [contact.linkedin, contact.github],
+              alumniOf: { "@type": "CollegeOrUniversity", name: "Sir Syed University of Engineering and Technology" },
+              knowsAbout: ["React", "Next.js", "Node.js", "TypeScript", "MongoDB", "MySQL", "PHP", "LLM integration", "RAG"],
+            },
           }),
         }}
       />
